@@ -1,0 +1,10 @@
+# /etc/lvm/lvm.conf 修改项
+# 
+# 在 activation 段中，找到 thin_pool_autoextend_threshold，
+# 将默认值 100（禁用自动扩展）改为 80（使用超过 80% 时触发保护）
+#
+# 修改前:
+#   # thin_pool_autoextend_threshold = 100
+#
+# 修改后:
+    thin_pool_autoextend_threshold = 80

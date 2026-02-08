@@ -1,0 +1,15 @@
+[Unit]
+Description=Setup loopback device for LVM-Thin storage (pve-thin)
+After=local-fs.target
+Before=pve-guests.service
+ConditionPathExists=/var/lib/vz/lvmthin.img
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/lvmthin-loop-setup.sh start
+ExecStop=/usr/local/sbin/lvmthin-loop-setup.sh stop
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target
